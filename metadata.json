@@ -1,0 +1,6 @@
+{
+  "name": "Crafty-Prototype_v0",
+  "description": "A vibrant gallery where students and indie builders share vibe-coded apps and hackathon prototypes, and tech recruiters discover top builders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
