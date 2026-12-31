@@ -1,15 +1,17 @@
 import React from 'react';
 import { Award, Briefcase, ExternalLink, Github, Heart } from 'lucide-react';
-import { Project } from '../types/project';
+import { BuilderTeam, Project } from '../types/project';
 import { ProjectBanner } from './ProjectBanner';
 
 interface ProjectCardProps {
   project: Project;
+  team?: BuilderTeam;
   isUpvoted: boolean;
   recruiterMode: boolean;
   onToggleUpvote: (id: string) => void;
   onSelect: (project: Project) => void;
   onSelectBuilder?: (builderId: string) => void;
+  onSelectTeam?: (teamId: string) => void;
 }
 
 function getInitials(name: string): string {
@@ -20,11 +22,13 @@ function getInitials(name: string): string {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
+  team,
   isUpvoted,
   recruiterMode,
   onToggleUpvote,
   onSelect,
   onSelectBuilder,
+  onSelectTeam,
 }) => {
   const isRecruiterHighlight = recruiterMode && project.openToHire;
   const isRecruiterDimmed = recruiterMode && !project.openToHire;
@@ -110,8 +114,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         )}
 
         {project.openToHire && (
-          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/90 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-700 whitespace-nowrap shrink-0">
-            Open to Hire
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 whitespace-nowrap shrink-0">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span>Open to Hire</span>
           </span>
         )}
       </div>
@@ -159,21 +164,21 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </div>
       </div>
 
-      {/* Card Body (Instagram Post Caption & Action Row) */}
+      {/* Card Body */}
       <div className="flex flex-1 flex-col p-4">
-        {/* Action Row: Hackathon Tag + Instagram Heart Upvote */}
+        {/* Action Row: Clean Unboxed Hackathon · Category + Upvote */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#DD2A7B]/10 px-2 py-0.5 text-[11.5px] font-semibold text-[#C13584]">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0 text-xs">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#C13584] truncate">
               {project.isWinner && (
                 <Award className="h-3 w-3 text-[#DD2A7B] shrink-0" aria-hidden="true" />
               )}
               <span className="truncate">{project.hackathon}</span>
             </span>
-            <span className="text-xs text-[#C7C7C7]" aria-hidden="true">
+            <span className="text-[#C7C7C7]" aria-hidden="true">
               ·
             </span>
-            <span className="text-xs font-medium text-[#737373] whitespace-nowrap">
+            <span className="font-medium text-[#737373] whitespace-nowrap">
               {project.category}
             </span>
           </div>
@@ -186,7 +191,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             }}
             aria-pressed={isUpvoted}
             aria-label={`${isUpvoted ? 'Remove upvote from' : 'Upvote'} ${project.title}. Current upvotes: ${project.upvotes}`}
-            className={`inline-flex h-8.5 min-w-[54px] items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold tabular-nums transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3040] ${
+            className={`inline-flex h-8 min-w-[52px] items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold tabular-nums transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3040] ${
               isUpvoted
                 ? 'border-[#FF3040]/30 bg-[#FFF0F1] text-[#FF3040]'
                 : 'border-[#DBDBDB] bg-white text-[#262626] hover:border-[#FF3040]/40 hover:bg-[#FFF5F6] hover:text-[#FF3040]'
@@ -210,7 +215,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {project.pitch}
         </p>
 
-        {/* Quiet Tech Stack Metadata */}
+        {/* Quiet Tech Stack & Optional Team Attribution */}
         <div className="mt-auto pt-3.5 flex items-center justify-between gap-2 text-xs font-medium text-[#00376B]">
           <div className="flex items-center gap-1.5 truncate">
             {project.techStack.slice(0, 3).map((tech, index) => (
@@ -229,11 +234,23 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               </span>
             )}
           </div>
-          {project.shippedLabel && (
+          {team && onSelectTeam ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectTeam(team.id);
+              }}
+              className="text-[11px] font-semibold text-[#737373] hover:text-[#0095F6] transition-colors truncate max-w-[125px] shrink-0 cursor-pointer"
+              title={`View ${team.name}`}
+            >
+              {team.name}
+            </button>
+          ) : project.shippedLabel ? (
             <span className="font-mono text-[10.5px] text-[#8E8E8E] shrink-0">
               {project.shippedLabel}
             </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

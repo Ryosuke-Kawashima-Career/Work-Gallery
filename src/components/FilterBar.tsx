@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowUpDown, Briefcase, Check } from 'lucide-react';
+import { ArrowUpDown, Briefcase, Check, X } from 'lucide-react';
 import { CATEGORIES } from '../data/mockProjects';
 import { FilterCategory, SortOption } from '../types/project';
+import { DiscoveryMode } from './Sidebar';
 
 interface FilterBarProps {
   selectedCategory: FilterCategory;
@@ -13,6 +14,9 @@ interface FilterBarProps {
   recruiterMode: boolean;
   visibleCount: number;
   openToHireCount: number;
+  activeHackathon?: string | null;
+  discoveryMode?: DiscoveryMode;
+  onClearSidebarFilters?: () => void;
 }
 
 export const FilterBar: React.FC<FilterBarProps> = ({
@@ -25,7 +29,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   recruiterMode,
   visibleCount,
   openToHireCount,
+  activeHackathon,
+  discoveryMode = 'all',
+  onClearSidebarFilters,
 }) => {
+  const hasSidebarFilter = Boolean(activeHackathon) || discoveryMode === 'liked';
   return (
     <section aria-label="Gallery filters" className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -138,13 +146,39 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
       )}
 
-      {/* Subtle Gallery Results Line */}
-      <div className="flex items-center justify-between text-xs text-[#737373]">
-        <span className="tabular-nums">
-          Showing <strong className="font-semibold text-[#262626]">{visibleCount}</strong>{' '}
-          {visibleCount === 1 ? 'build' : 'builds'}
+      {/* Subtle Gallery Results & Active Context Line */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#737373]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="tabular-nums">
+            Showing <strong className="font-semibold text-[#262626]">{visibleCount}</strong>{' '}
+            {visibleCount === 1 ? 'build' : 'builds'}
+          </span>
+          {discoveryMode === 'liked' && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-[#FF3040]">Liked Builds</span>
+            </>
+          )}
+          {activeHackathon && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-[#C13584]">{activeHackathon}</span>
+            </>
+          )}
+          {hasSidebarFilter && onClearSidebarFilters && (
+            <button
+              type="button"
+              onClick={onClearSidebarFilters}
+              className="inline-flex items-center gap-1 ml-1 font-semibold text-[#0095F6] hover:text-[#1877F2] cursor-pointer"
+            >
+              <X className="h-3 w-3" aria-hidden="true" />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
+        <span className="hidden sm:inline">
+          Open any build for Product Studio, feedback, build log, and recruiter contact
         </span>
-        <span>Click any card for story, tech stack, and recruiter contact</span>
       </div>
     </section>
   );

@@ -142,6 +142,7 @@ export const INITIAL_PROJECTS: Project[] = [
     awardLabel: '1st Place Overall',
     organizerNote: 'Live Docker CI repro worked seamlessly on stage. Judges loved the minimal diff UX.',
     pinnedInEvent: true,
+    teamId: 'iitb-devclub',
   },
   {
     id: 'synapseboard',
@@ -168,6 +169,7 @@ export const INITIAL_PROJECTS: Project[] = [
     awardLabel: 'Best Multimodal AI',
     organizerNote: 'Standout spatial UI polish — huge hit with both students and sponsor engineers.',
     pinnedInEvent: true,
+    teamId: 'stanford-vibe-lab',
   },
   {
     id: 'tracecraft',
@@ -189,6 +191,7 @@ export const INITIAL_PROJECTS: Project[] = [
     bannerVariant: 'devtools-trace',
     createdAt: '2026-12-18T09:15:00Z',
     shippedLabel: 'Dec 2026',
+    teamId: 'mit-systems-guild',
   },
   {
     id: 'pixelgroove-88',
@@ -210,6 +213,7 @@ export const INITIAL_PROJECTS: Project[] = [
     bannerVariant: 'pixel-synth',
     createdAt: '2026-12-24T20:00:00Z',
     shippedLabel: 'Dec 2026',
+    teamId: 'latenight-synth-crew',
   },
   {
     id: 'grantscout-ai',
@@ -253,6 +257,7 @@ export const INITIAL_PROJECTS: Project[] = [
     bannerVariant: 'orbit-sandbox',
     createdAt: '2026-12-25T08:10:00Z',
     shippedLabel: 'Dec 2026',
+    teamId: 'latenight-synth-crew',
   },
 
   // Past Works Stored on Builder Profiles
@@ -277,6 +282,7 @@ export const INITIAL_PROJECTS: Project[] = [
     createdAt: '2026-08-14T11:00:00Z',
     shippedLabel: 'Aug 2026',
     isPastArchive: true,
+    teamId: 'iitb-devclub',
   },
   {
     id: 'prompt-bench-mini',
@@ -482,6 +488,7 @@ export const INITIAL_PROJECTS: Project[] = [
     awardLabel: 'Best Campus Utility',
     isWinner: true,
     organizerNote: 'Strong real-world adoption potential for CS101 labs.',
+    teamId: 'iitb-devclub',
   },
   {
     id: 'lecture-echo',

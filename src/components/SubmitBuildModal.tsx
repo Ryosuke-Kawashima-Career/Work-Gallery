@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Briefcase, Plus, Rocket, User, X } from 'lucide-react';
+import { Briefcase, Building2, Plus, Rocket, User, X } from 'lucide-react';
 import { BANNER_PRESETS, SUGGESTED_TECH_TAGS } from '../data/mockProjects';
 import {
   BannerVariant,
   BuilderProfile,
+  BuilderTeam,
   ProjectCategory,
   SubmitBuildPayload,
 } from '../types/project';
@@ -11,8 +12,10 @@ import { ProjectBanner } from './ProjectBanner';
 
 interface SubmitBuildModalProps {
   isOpen: boolean;
+  teams: BuilderTeam[];
   prefilledBuilder?: BuilderProfile | null;
   prefilledHackathon?: string | null;
+  prefilledTeamId?: string | null;
   onClose: () => void;
   onSubmitBuild: (payload: SubmitBuildPayload) => void;
 }
@@ -33,8 +36,10 @@ function normalizeUrl(raw: string): string {
 
 export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
   isOpen,
+  teams,
   prefilledBuilder,
   prefilledHackathon,
+  prefilledTeamId,
   onClose,
   onSubmitBuild,
 }) => {
@@ -45,6 +50,7 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
   const [githubUrl, setGithubUrl] = useState('');
   const [category, setCategory] = useState<ProjectCategory>('AI Agents');
   const [hackathon, setHackathon] = useState('');
+  const [teamId, setTeamId] = useState('');
   const [shippedLabel, setShippedLabel] = useState('Dec 2026');
   const [techInput, setTechInput] = useState('');
   const [techStack, setTechStack] = useState<string[]>(['Gemini API', 'React']);
@@ -53,6 +59,10 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
   const [openToHire, setOpenToHire] = useState(true);
   const [bannerVariant, setBannerVariant] = useState<BannerVariant>('sunset-play');
   const [error, setError] = useState('');
+
+  const prefilledTeam = prefilledTeamId
+    ? teams.find((t) => t.id === prefilledTeamId)
+    : undefined;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -66,8 +76,9 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
       setOpenToHire(true);
     }
     setHackathon(prefilledHackathon || '');
+    setTeamId(prefilledTeamId || '');
     setError('');
-  }, [isOpen, prefilledBuilder, prefilledHackathon]);
+  }, [isOpen, prefilledBuilder, prefilledHackathon, prefilledTeamId]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -148,6 +159,7 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
       openToHire,
       bannerVariant,
       shippedLabel: shippedLabel.trim() || 'Dec 2026',
+      teamId: teamId || undefined,
     });
 
     setTitle('');
@@ -157,6 +169,7 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
     setGithubUrl('');
     setCategory('AI Agents');
     setHackathon('');
+    setTeamId('');
     setShippedLabel('Dec 2026');
     setTechInput('');
     setTechStack(['Gemini API', 'React']);
@@ -210,6 +223,15 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
               <span>
                 Saving directly to <strong>{prefilledBuilder.name}</strong>&apos;s builder
                 archive (<span className="font-mono">@{prefilledBuilder.handle}</span>).
+              </span>
+            </div>
+          )}
+
+          {prefilledTeam && (
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#0095F6]/25 bg-[#F0F8FF] px-3.5 py-2.5 text-xs font-medium text-[#262626]">
+              <Building2 className="h-4 w-4 text-[#0095F6] shrink-0" aria-hidden="true" />
+              <span>
+                Tagging this build under <strong>{prefilledTeam.name}</strong> ({prefilledTeam.type}).
               </span>
             </div>
           )}
@@ -508,6 +530,30 @@ export const SubmitBuildModal: React.FC<SubmitBuildModalProps> = ({
                 className="h-10 w-full rounded-lg border border-[#DBDBDB] bg-[#FAFAFA] px-3.5 text-sm text-[#262626] placeholder:text-[#8E8E8E] focus:border-[#DD2A7B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DD2A7B]/20"
               />
             </div>
+          </div>
+
+          {/* Team / University Club Affiliation */}
+          <div>
+            <label
+              htmlFor="build-team"
+              className="block text-xs font-semibold text-[#262626] mb-1.5"
+            >
+              Builder Team or University Club{' '}
+              <span className="font-normal text-[#8E8E8E]">(optional)</span>
+            </label>
+            <select
+              id="build-team"
+              value={teamId}
+              onChange={(e) => setTeamId(e.target.value)}
+              className="h-10 w-full rounded-lg border border-[#DBDBDB] bg-[#FAFAFA] px-3 text-sm text-[#262626] focus:border-[#DD2A7B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DD2A7B]/20"
+            >
+              <option value="">Independent / Solo Build</option>
+              {teams.map((team) => (
+                <option key={team.id} value={team.id}>
+                  {team.name} · {team.type}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Open to Internships / Hire Checkbox */}
